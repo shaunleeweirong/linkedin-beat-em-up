@@ -14,7 +14,8 @@ import {
   Act1,
   Act2,
   Act5,
-  GameOver
+  GameOver,
+  Victory
 } from './states';
 
 window.onload = function () {
@@ -33,6 +34,7 @@ window.onload = function () {
   game.state.add('act2', Act2);
   game.state.add('act5', Act5);
   game.state.add('gameover', GameOver);
+  game.state.add('victory', Victory);
 
   game.state.start('bootstrap');
 };

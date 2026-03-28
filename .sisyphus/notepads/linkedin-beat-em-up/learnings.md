@@ -130,3 +130,7 @@
 - Main menu title words can stay readable on the 320px-wide screen by dropping the bitmap font size from 30 to 20 and widening the tween landing offsets.
 - HUD text elements need `fixedToCamera = true` plus `bringToTop()` during `update()` so branding labels and power-up timers stay visible above scrolling gameplay layers.
 - Power-up countdown HUD text can read directly from `PowerUpManager.isActive()` and `getRemainingTime(type, currentTime)` without touching gameplay mechanics.
+
+## 2026-03-28 Task 15 Victory state
+- Victory state should mirror `game-over.js` by extending `Renderer`, creating menu-mode `Controls`, stopping audio on entry, and gating return-to-menu input until the title tween completes
+- Registering a new Phaser state in this repo requires both `src/states/index.js` export wiring and `src/index.js` `game.state.add()` registration with the exact lowercase key used by callers
