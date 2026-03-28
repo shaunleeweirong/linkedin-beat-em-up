@@ -63,7 +63,7 @@ class GamePlay extends Renderer {
     // Power-up manager (uses default config from PowerUpManager)
     this.powerUpManager = new PowerUpManager();
 
-    this.powerUpManager.onActivate((type) => {
+    this.powerUpManager.onActivate(() => {
       if (this.player && this.player.sprite) {
         this.player.sprite.tint = 0xFFFF00;
         this.game.time.events.add(200, () => {
@@ -74,7 +74,7 @@ class GamePlay extends Renderer {
       }
     });
 
-    this.powerUpManager.onExpire((type) => {
+    this.powerUpManager.onExpire(() => {
       if (this.player && this.specialFx) {
         this.specialFx.textdraw.fadingUp(
           this.player.sprite.x,
@@ -203,7 +203,7 @@ class GamePlay extends Renderer {
     this.middleGroup.add(this.layers.foreground);
   }
 
-  _placeCollectables(map) {
+  _placeCollectables() {
     const collectablesGroup = this.add.group();
 
     for (const [k, v] of Object.entries(TileMapConsts.COLLECTABLES)) {
@@ -234,10 +234,10 @@ class GamePlay extends Renderer {
     }
   }
 
-  _placeActors(map) {
+  _placeActors() {
     const actorsGroup = this.add.group();
 
-    for (const [k, v] of Object.entries(TileMapConsts.ACTORS)) {
+    for (const v of Object.values(TileMapConsts.ACTORS)) {
       this.map.createFromObjects(TileMapConsts.OBJECTS_ACTORS,
         v.name, 'atlas_sprites', v.frame, true, true, actorsGroup,
         Phaser.Sprite, false, false);
@@ -389,7 +389,7 @@ class GamePlay extends Renderer {
   }
 
   updatePlayerCollisions(sprite) {
-    this.physics.arcade.collide(sprite, this.collectables, (o1, o2) => {
+    this.physics.arcade.collide(sprite, this.collectables, (_, o2) => {
       const collectable = TileMapConsts.COLLECTABLES[o2.name];
       if (!collectable) return;
 
@@ -445,6 +445,9 @@ class GamePlay extends Renderer {
     if (this.player) {
       if (this.playerHud) {
         this.playerHud.update();
+        if (this.powerUpManager) {
+          this.playerHud.updatePowerUps(this.powerUpManager, this.game.time.now);
+        }
       }
       this.player.update(this.enemies);
       this.updatePlayerCollisions(this.player.sprite);

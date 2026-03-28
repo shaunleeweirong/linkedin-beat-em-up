@@ -1,7 +1,5 @@
 // act01.js - LinkedIn Campaigns stage implementation
 import Globals from '../globals';
-import Renderer from './renderer';
-import DialogBox from '../ui/containers/dialog-box';
 import { GamePlay, TileMapConsts } from './gameplay';
 import WaveManager from '../systems/WaveManager';
 
@@ -90,6 +88,16 @@ class Act1 extends GamePlay {
     });
 
     this.jukebox(this.audio.musics.maintheme);
+
+    const introText = this.game.add.bitmapText(
+      this.game.world.centerX, 90, Globals.bitmapFont,
+      'Use Brand Awareness and Engagement\npower-ups to gain the competitive advantage!', 8
+    );
+    introText.anchor.setTo(0.5);
+    introText.fixedToCamera = true;
+    this.game.add.tween(introText).to(
+      { alpha: 0 }, 1000, Phaser.Easing.Linear.None, true, 3000
+    );
   }
 
   _addEnemy(type, tx, ty, offsetX = 0, offsetY = 0) {

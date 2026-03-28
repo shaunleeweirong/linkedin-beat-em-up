@@ -44,19 +44,20 @@ class MainMenu extends Renderer {
 
   playIntro(screenCenter) {
     const SPEED = 2000;
+    const titleFontSize = 20;
 
     const menuTitleLeft = this.game.add.bitmapText(screenCenter, 30, 
-      Globals.bitmapFont, 'Kick', 30);
+      Globals.bitmapFont, 'LinkedIn', titleFontSize);
     menuTitleLeft.anchor.setTo(0.5);
     menuTitleLeft.right = 0;
-    this.game.add.tween(menuTitleLeft).to({ x: screenCenter - 50}, SPEED, 
+    this.game.add.tween(menuTitleLeft).to({ x: screenCenter - 64}, SPEED, 
       Phaser.Easing.Bounce.Out, true);
 
     const menuTitleRight = this.game.add.bitmapText(screenCenter, 30, 
-      Globals.bitmapFont, 'Punch', 30);
+      Globals.bitmapFont, 'Campaigns', titleFontSize);
     menuTitleRight.anchor.setTo(0.5);
     menuTitleRight.left = this.game.width;
-    this.game.add.tween(menuTitleRight).to({ x: screenCenter + 50}, SPEED, 
+    this.game.add.tween(menuTitleRight).to({ x: screenCenter + 64}, SPEED, 
       Phaser.Easing.Bounce.Out, true);
   }
 
