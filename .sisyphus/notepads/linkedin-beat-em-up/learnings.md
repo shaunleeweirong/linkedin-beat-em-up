@@ -43,3 +43,12 @@
 - Inputs during UPPERCUT or RECOVERY states are silently ignored
 - 21 tests covering: single/double/triple punch, timeout, non-punch input, reset, spam, recovery flow, callbacks, boundary cases, custom windows, STATES export
 - ES6 `export default class` + named `export { STATES }` works fine with babel-jest 23.6.0 + babel-core 6.26.0
+
+## 2026-03-28 Task 6 WaveManager
+- WaveManager is pure JS state machine: SCROLLING → FIGHTING → CLEARED → SCROLLING
+- Softlock prevention: update() initializes fightStartTime on first call after trigger, then force-clears after 60s
+- Wave definitions enriched at construction with index/triggered/cleared tracking fields
+- _clearWave transitions through CLEARED then immediately back to SCROLLING so next wave can trigger
+- On softlock, both onSoftlockClear and onWaveCleared callbacks fire (softlock first)
+- getRemainingWaves() filters untriggered waves — used by Task 15 for end-of-stage detection
+- 13 test cases: trigger/no-trigger, lock/unlock, clear, double-trigger prevention, sequential waves, softlock, callbacks, getRemainingWaves, edge cases (empty constructor, ignored inputs)
