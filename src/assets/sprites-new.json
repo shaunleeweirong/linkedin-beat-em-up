@@ -1,0 +1,1474 @@
+{
+  "frames": [
+    {
+      "filename": "hero_idle_01",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_idle_02",
+      "frame": {
+        "x": 74,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_idle_03",
+      "frame": {
+        "x": 148,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_walk_01",
+      "frame": {
+        "x": 222,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_walk_02",
+      "frame": {
+        "x": 296,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_walk_03",
+      "frame": {
+        "x": 370,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_jab1_01",
+      "frame": {
+        "x": 444,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_jab2_01",
+      "frame": {
+        "x": 518,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_uppercut_01",
+      "frame": {
+        "x": 592,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_kick_01",
+      "frame": {
+        "x": 666,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_hurt_01",
+      "frame": {
+        "x": 740,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_death_01",
+      "frame": {
+        "x": 814,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_death_02",
+      "frame": {
+        "x": 888,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_death_03",
+      "frame": {
+        "x": 962,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_death_04",
+      "frame": {
+        "x": 1036,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_death_05",
+      "frame": {
+        "x": 1110,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_death_06",
+      "frame": {
+        "x": 1184,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_win_01",
+      "frame": {
+        "x": 1258,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "hero_win_02",
+      "frame": {
+        "x": 1332,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "sourceSize": {
+        "w": 74,
+        "h": 75
+      }
+    },
+    {
+      "filename": "enemy_idle_01",
+      "frame": {
+        "x": 0,
+        "y": 75,
+        "w": 76,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 76,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 76,
+        "h": 58
+      }
+    },
+    {
+      "filename": "enemy_idle_02",
+      "frame": {
+        "x": 76,
+        "y": 75,
+        "w": 76,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 76,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 76,
+        "h": 58
+      }
+    },
+    {
+      "filename": "enemy_idle_03",
+      "frame": {
+        "x": 152,
+        "y": 75,
+        "w": 76,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 76,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 76,
+        "h": 58
+      }
+    },
+    {
+      "filename": "enemy_walk_01",
+      "frame": {
+        "x": 228,
+        "y": 75,
+        "w": 76,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 76,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 76,
+        "h": 58
+      }
+    },
+    {
+      "filename": "enemy_walk_02",
+      "frame": {
+        "x": 304,
+        "y": 75,
+        "w": 76,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 76,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 76,
+        "h": 58
+      }
+    },
+    {
+      "filename": "enemy_walk_03",
+      "frame": {
+        "x": 380,
+        "y": 75,
+        "w": 76,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 76,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 76,
+        "h": 58
+      }
+    },
+    {
+      "filename": "enemy_attack_01",
+      "frame": {
+        "x": 456,
+        "y": 75,
+        "w": 76,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 76,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 76,
+        "h": 58
+      }
+    },
+    {
+      "filename": "enemy_hurt_01",
+      "frame": {
+        "x": 532,
+        "y": 75,
+        "w": 76,
+        "h": 58
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 76,
+        "h": 58
+      },
+      "sourceSize": {
+        "w": 76,
+        "h": 58
+      }
+    },
+    {
+      "filename": "enemy_death_01",
+      "frame": {
+        "x": 608,
+        "y": 75,
+        "w": 129,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 129,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 129,
+        "h": 117
+      }
+    },
+    {
+      "filename": "enemy_death_02",
+      "frame": {
+        "x": 737,
+        "y": 75,
+        "w": 129,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 129,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 129,
+        "h": 117
+      }
+    },
+    {
+      "filename": "enemy_death_03",
+      "frame": {
+        "x": 866,
+        "y": 75,
+        "w": 129,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 129,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 129,
+        "h": 117
+      }
+    },
+    {
+      "filename": "enemy_death_04",
+      "frame": {
+        "x": 995,
+        "y": 75,
+        "w": 129,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 129,
+        "h": 117
+      },
+      "sourceSize": {
+        "w": 129,
+        "h": 117
+      }
+    },
+    {
+      "filename": "pickup_brandAwareness_01",
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_brandAwareness_02",
+      "frame": {
+        "x": 19,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_brandAwareness_03",
+      "frame": {
+        "x": 38,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_brandAwareness_04",
+      "frame": {
+        "x": 57,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_brandAwareness_05",
+      "frame": {
+        "x": 76,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_brandAwareness_06",
+      "frame": {
+        "x": 95,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_brandAwareness_07",
+      "frame": {
+        "x": 114,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_brandAwareness_08",
+      "frame": {
+        "x": 133,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_brandAwareness_09",
+      "frame": {
+        "x": 152,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_brandAwareness_10",
+      "frame": {
+        "x": 171,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_brandAwareness_11",
+      "frame": {
+        "x": 190,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_brandAwareness_12",
+      "frame": {
+        "x": 209,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_brandAwareness_13",
+      "frame": {
+        "x": 228,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_engagement_01",
+      "frame": {
+        "x": 247,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_engagement_02",
+      "frame": {
+        "x": 266,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_engagement_03",
+      "frame": {
+        "x": 285,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_engagement_04",
+      "frame": {
+        "x": 304,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_engagement_05",
+      "frame": {
+        "x": 323,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_engagement_06",
+      "frame": {
+        "x": 342,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_engagement_07",
+      "frame": {
+        "x": 361,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_engagement_08",
+      "frame": {
+        "x": 380,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_engagement_09",
+      "frame": {
+        "x": 399,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_engagement_10",
+      "frame": {
+        "x": 418,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_engagement_11",
+      "frame": {
+        "x": 437,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_engagement_12",
+      "frame": {
+        "x": 456,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_health_01",
+      "frame": {
+        "x": 475,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_health_02",
+      "frame": {
+        "x": 494,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_health_03",
+      "frame": {
+        "x": 513,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_health_04",
+      "frame": {
+        "x": 532,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_health_05",
+      "frame": {
+        "x": 551,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_health_06",
+      "frame": {
+        "x": 570,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_health_07",
+      "frame": {
+        "x": 589,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_health_08",
+      "frame": {
+        "x": 608,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_health_09",
+      "frame": {
+        "x": 627,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_health_10",
+      "frame": {
+        "x": 646,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_health_11",
+      "frame": {
+        "x": 665,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "pickup_health_12",
+      "frame": {
+        "x": 684,
+        "y": 192,
+        "w": 19,
+        "h": 35
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 19,
+        "h": 35
+      },
+      "sourceSize": {
+        "w": 19,
+        "h": 35
+      }
+    },
+    {
+      "filename": "effect_hitspark_01",
+      "frame": {
+        "x": 703,
+        "y": 192,
+        "w": 40,
+        "h": 39
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 39
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 39
+      }
+    },
+    {
+      "filename": "effect_hitspark_02",
+      "frame": {
+        "x": 743,
+        "y": 192,
+        "w": 40,
+        "h": 39
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 40,
+        "h": 39
+      },
+      "sourceSize": {
+        "w": 40,
+        "h": 39
+      }
+    }
+  ]
+}
