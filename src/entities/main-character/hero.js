@@ -21,6 +21,11 @@ const HeroConsts = {
   JAB_HITSTOP: 100,      // ms - freeze duration for jabs
   UPPERCUT_HITSTOP: 183,  // ms - freeze duration for uppercut
   KNOCKBACK_UPPERCUT: 15, // pixels - uppercut knocks back more
+  PUNCH_HIT_WINDOW: 140,
+  KICK_HIT_WINDOW: 180,
+  HIT_RANGE_Y: 24,
+  PUNCH_RANGE_X: 52,
+  KICK_RANGE_X: 58,
   // types
   NO_HIT: false,
   PUNCH_HIT: 1,
@@ -60,6 +65,17 @@ class Hero extends Actor {
     this._attachAnimEvents();
     this._sprite.animations.play('stand');
 
+    this.state = {
+      isHit: false,
+      isKnockedOut: false,
+      isAttacking: false,
+      damage: 0,
+      knockback: 0,
+      checkHits: HeroConsts.NO_HIT,
+      hitWindowUntil: 0,
+      facing: 'right'
+    };
+
     // setup physics
     this._setupBody();
 
@@ -78,17 +94,6 @@ class Hero extends Actor {
 
     // game ends when the player's killed
     this._sprite.events.onKilled.add(() => this.game.state.start('gameover'));
-
-    // reset actions
-    this.state = {
-      isHit: false,
-      isKnockedOut: false,
-      // attack stuff
-      isAttacking: false,
-      damage: 0,
-      knockback: 0,
-      checkHits: HeroConsts.NO_HIT
-    };
 
     this._hitstopTimer = 0;
     this._hitstopDuration = 0;
@@ -172,12 +177,44 @@ class Hero extends Actor {
 
       //this.state.isAttacking = false;
       this.state.damage = HeroConsts.KICK_DAMAGE;
-      this.state.checkHits = HeroConsts.KICK_HIT;
       this.state.knockback = HeroConsts.KNOCKBACK_KICK;
+      this._armHitWindow(HeroConsts.KICK_HIT, HeroConsts.KICK_HIT_WINDOW);
 
       // play sfx
       this.game.audio.play(this.game.audio.sfx.hero.kick, true);
     });
+  }
+
+  _armHitWindow(hitType, duration) {
+    this.state.checkHits = hitType;
+    this.state.hitWindowUntil = this.game.time.now + duration;
+  }
+
+  _clearHitWindow() {
+    this.state.checkHits = HeroConsts.NO_HIT;
+    this.state.hitWindowUntil = 0;
+  }
+
+  _isActorInHitRange(actor, hitType) {
+    const xDist = actor.sprite.x - this._sprite.x;
+    const yDist = Math.abs(actor.sprite.y - this._sprite.y);
+    const facingRight = this.state.facing === 'right';
+    const reach = hitType === HeroConsts.KICK_HIT ?
+      HeroConsts.KICK_RANGE_X : HeroConsts.PUNCH_RANGE_X;
+
+    if (yDist > HeroConsts.HIT_RANGE_Y) {
+      return false;
+    }
+
+    if (facingRight && xDist < -12) {
+      return false;
+    }
+
+    if (!facingRight && xDist > 12) {
+      return false;
+    }
+
+    return Math.abs(xDist) <= reach;
   }
 
   _executeComboStep(state) {
@@ -190,21 +227,21 @@ class Hero extends Actor {
         this.anims.jab1.play();
         this.state.damage = HeroConsts.JAB1_DAMAGE;
         this.state.knockback = HeroConsts.KNOCKBACK_PUNCH;
-        this.state.checkHits = HeroConsts.PUNCH_HIT;
+        this._armHitWindow(HeroConsts.PUNCH_HIT, HeroConsts.PUNCH_HIT_WINDOW);
         this._hitstopDuration = HeroConsts.JAB_HITSTOP;
         break;
       case STATES.JAB2:
         this.anims.jab2.play();
         this.state.damage = HeroConsts.JAB2_DAMAGE;
         this.state.knockback = HeroConsts.KNOCKBACK_PUNCH;
-        this.state.checkHits = HeroConsts.PUNCH_HIT;
+        this._armHitWindow(HeroConsts.PUNCH_HIT, HeroConsts.PUNCH_HIT_WINDOW);
         this._hitstopDuration = HeroConsts.JAB_HITSTOP;
         break;
       case STATES.UPPERCUT:
         this.anims.uppercut.play();
         this.state.damage = HeroConsts.UPPERCUT_DAMAGE;
         this.state.knockback = HeroConsts.KNOCKBACK_UPPERCUT;
-        this.state.checkHits = HeroConsts.PUNCH_HIT;
+        this._armHitWindow(HeroConsts.PUNCH_HIT, HeroConsts.PUNCH_HIT_WINDOW);
         this._hitstopDuration = HeroConsts.UPPERCUT_HITSTOP;
         break;
     }
@@ -283,6 +320,7 @@ class Hero extends Actor {
   }
 
   faceLeft() {
+    this.state.facing = 'left';
     this._sprite.scale.x = -1;
     // mirror hitboxes
     for (const h of this.hitboxes.children) {
@@ -291,6 +329,7 @@ class Hero extends Actor {
   }
 
   faceRight() {
+    this.state.facing = 'right';
     this._sprite.scale.x = 1;
     // mirror hitboxes
     for (const h of this.hitboxes.children) {
@@ -324,35 +363,28 @@ class Hero extends Actor {
       this.state.isAttacking = false;
     }
 
-    const game = this.game;
+    if (this.state.checkHits !== HeroConsts.NO_HIT &&
+      this.game.time.now >= this.state.hitWindowUntil) {
+      this._clearHitWindow();
+    }
 
     if (this.state.checkHits !== HeroConsts.NO_HIT && !this.state.isHit) {
-      // test against punch or kick hit box
-      // XXX don't use array indexes but constants or object names
-      let hitbox;
-      if (this.state.checkHits === HeroConsts.PUNCH_HIT) {
-        hitbox = this.hitboxes.children[0];
-      } else {
-        hitbox = this.hitboxes.children[1];
-      }
-
-      // reset test
-      this.state.checkHits = HeroConsts.NO_HIT;
+      let didLandHit = false;
 
       // hit test enemies
       for (const actor of enemies) {
         if (!actor.hit && !actor.dead) {
-          // only register hits at enemies in close proximity
-          const yDist = this.game.math.distanceSq(0, this._sprite.y,
-            0, actor.sprite.y);
-          if (yDist < 400) {
-            game.physics.arcade.collide(hitbox, actor.torso, () => {
-              actor.damage(this.state.damage);
-              actor.knockBack(this._sprite.x, this.state.knockback);
-              this._hitstopTimer = this._hitstopDuration;
-            });
+          if (this._isActorInHitRange(actor, this.state.checkHits)) {
+            didLandHit = true;
+            actor.damage(this.state.damage);
+            actor.knockBack(this._sprite.x, this.state.knockback);
+            this._hitstopTimer = this._hitstopDuration;
           }
         }
+      }
+
+      if (didLandHit) {
+        this._clearHitWindow();
       }
     }
 

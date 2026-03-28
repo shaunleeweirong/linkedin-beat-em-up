@@ -229,6 +229,83 @@ test.describe('Deep QA: Combo System', () => {
   });
 });
 
+test.describe('Deep QA: Combat Registration', () => {
+
+  test('point-blank punches reduce enemy health', async ({ page }) => {
+    test.setTimeout(90000);
+
+    await page.goto('/?debug=true&state=act1');
+    const canvas = page.locator('canvas');
+    await expect(canvas).toBeVisible({ timeout: 15000 });
+
+    await page.waitForFunction(() => {
+      const game = window.__GAME__;
+      const act1 = game && game.state && game.state.getCurrentState && game.state.getCurrentState();
+      return Boolean(game && game.state && game.state.current === 'act1' && act1 && act1.player && act1.player.sprite);
+    });
+
+    await page.evaluate(() => {
+      const act1 = window.__GAME__.state.getCurrentState();
+      act1.player.sprite.x = 400;
+      act1.player.sprite.y = 120;
+    });
+
+    await page.waitForTimeout(250);
+
+    await page.evaluate(() => {
+      const act1 = window.__GAME__.state.getCurrentState();
+      act1.update();
+    });
+
+    await page.waitForFunction(() => {
+      const act1 = window.__GAME__.state.getCurrentState();
+      return Boolean(
+        act1 &&
+        act1.enemies &&
+        act1.enemies.find((actor) => actor && !actor.dead && actor.sprite && actor.sprite.alive)
+      );
+    });
+
+    const initialHealth = await page.evaluate(() => {
+      const act1 = window.__GAME__.state.getCurrentState();
+      const enemy = act1.enemies.find((actor) => !actor.dead && actor.sprite.alive);
+      window.__TEST_ENEMY_INDEX__ = act1.enemies.indexOf(enemy);
+      return enemy.sprite.health;
+    });
+
+    await page.evaluate(() => {
+      const act1 = window.__GAME__.state.getCurrentState();
+      const enemy = act1.enemies[window.__TEST_ENEMY_INDEX__];
+      act1.player.sprite.x = enemy.sprite.x - 12;
+      act1.player.sprite.y = enemy.sprite.y;
+      act1.player.faceRight();
+      act1.player.stop(null);
+    });
+
+    await page.evaluate(() => {
+      const act1 = window.__GAME__.state.getCurrentState();
+      const enemy = act1.enemies[window.__TEST_ENEMY_INDEX__];
+      act1.player.state.isHit = false;
+      act1.player._executeComboStep('jab1');
+      act1.player.update([enemy]);
+    });
+
+    await page.waitForFunction((startingHealth) => {
+      const act1 = window.__GAME__.state.getCurrentState();
+      const enemy = act1.enemies && act1.enemies[window.__TEST_ENEMY_INDEX__];
+      return enemy && enemy.sprite.health < startingHealth;
+    }, initialHealth);
+
+    const finalHealth = await page.evaluate(() => {
+      const act1 = window.__GAME__.state.getCurrentState();
+      const enemy = act1.enemies[window.__TEST_ENEMY_INDEX__];
+      return enemy.sprite.health;
+    });
+
+    expect(finalHealth).toBeLessThan(initialHealth);
+  });
+});
+
 test.describe('Deep QA: Extended Gameplay Session', () => {
 
   test('survive 30+ seconds with movement and attacks', async ({ page }) => {
