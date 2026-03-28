@@ -226,7 +226,7 @@ describe('Hero hit windows', () => {
     const behind = {
       hit: false,
       dead: false,
-      sprite: { x: -20, y: 0 },
+      sprite: { x: -24, y: 0 },
       damage: jest.fn(),
       knockBack: jest.fn()
     };
@@ -273,5 +273,28 @@ describe('Hero hit windows', () => {
 
     expect(inFront.damage).toHaveBeenCalledWith(HeroConsts.JAB1_DAMAGE);
     expect(behind.damage).not.toHaveBeenCalled();
+  });
+
+  it('allows a little more overlap when facing right at touching range', () => {
+    const game = makeGame();
+    const hero = new Hero(game, makeSprite());
+    const overlappingEnemy = {
+      hit: false,
+      dead: false,
+      sprite: { x: -18, y: 0 },
+      damage: jest.fn(),
+      knockBack: jest.fn()
+    };
+
+    hero.sprite.x = 0;
+    hero.sprite.y = 0;
+    hero.faceRight();
+    hero._armHitWindow(HeroConsts.PUNCH_HIT, HeroConsts.PUNCH_HIT_WINDOW);
+    hero.state.damage = HeroConsts.JAB1_DAMAGE;
+    hero.state.knockback = HeroConsts.KNOCKBACK_PUNCH;
+
+    hero.update([overlappingEnemy]);
+
+    expect(overlappingEnemy.damage).toHaveBeenCalledWith(HeroConsts.JAB1_DAMAGE);
   });
 });

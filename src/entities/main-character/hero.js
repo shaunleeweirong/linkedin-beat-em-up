@@ -26,6 +26,8 @@ const HeroConsts = {
   HIT_RANGE_Y: 24,
   PUNCH_RANGE_X: 52,
   KICK_RANGE_X: 58,
+  RIGHT_FACING_OVERLAP_TOLERANCE: 20,
+  LEFT_FACING_OVERLAP_TOLERANCE: 12,
   // types
   NO_HIT: false,
   PUNCH_HIT: 1,
@@ -206,11 +208,11 @@ class Hero extends Actor {
       return false;
     }
 
-    if (facingRight && xDist < -12) {
+    if (facingRight && xDist < -HeroConsts.RIGHT_FACING_OVERLAP_TOLERANCE) {
       return false;
     }
 
-    if (!facingRight && xDist > 12) {
+    if (!facingRight && xDist > HeroConsts.LEFT_FACING_OVERLAP_TOLERANCE) {
       return false;
     }
 
