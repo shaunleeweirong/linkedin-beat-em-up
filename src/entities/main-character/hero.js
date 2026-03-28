@@ -1,6 +1,7 @@
 // hero.js - Brian Freezby
 import Controls from '../../controls';
 import Actor from '../actor';
+import ComboSystem, { STATES } from '../../systems/ComboSystem';
 
 const HeroConsts = {
   PUNCH_DAMAGE: 10,
@@ -13,6 +14,13 @@ const HeroConsts = {
   KNOCKOUT_TIME: 500, // ms
   KNOCKBACK_PUNCH: 3, // pixels
   KNOCKBACK_KICK: 10, // pixels
+  // combo damage
+  JAB1_DAMAGE: 10,
+  JAB2_DAMAGE: 10,
+  UPPERCUT_DAMAGE: 25,
+  JAB_HITSTOP: 100,      // ms - freeze duration for jabs
+  UPPERCUT_HITSTOP: 183,  // ms - freeze duration for uppercut
+  KNOCKBACK_UPPERCUT: 15, // pixels - uppercut knocks back more
   // types
   NO_HIT: false,
   PUNCH_HIT: 1,
@@ -44,7 +52,10 @@ class Hero extends Actor {
         'hero_idle_01',
       ], 10, false),
       divekick: anims.add('divekick', ['hero_idle_01'], 1, false),
-      hit: anims.add('hit', ['hero_hurt_01'], 1, true)
+      hit: anims.add('hit', ['hero_hurt_01'], 1, true),
+      jab1: anims.add('jab1', ['hero_jab1_01'], 12, false),
+      jab2: anims.add('jab2', ['hero_jab2_01'], 12, false),
+      uppercut: anims.add('uppercut', ['hero_uppercut_01'], 10, false),
     };
     this._attachAnimEvents();
     this._sprite.animations.play('stand');
@@ -76,6 +87,22 @@ class Hero extends Actor {
       knockback: 0,
       checkHits: HeroConsts.NO_HIT
     };
+
+    this._hitstopTimer = 0;
+    this._hitstopDuration = 0;
+
+    this.comboSystem = new ComboSystem(400, 300);
+
+    // Attack speed multiplier stub (Task 12 will override via PowerUpManager)
+    this.getAttackSpeedMultiplier = () => 1.0;
+
+    this.comboSystem.onComboStep((state) => {
+      this._executeComboStep(state);
+    });
+
+    this.comboSystem.onComboComplete(() => {});
+
+    this.comboSystem.onComboReset(() => {});
   }
 
   _setupBody() {
@@ -124,20 +151,14 @@ class Hero extends Actor {
   }
 
   _attachAnimEvents() {
-    this.anims.punch.onComplete.add(() => {
-      // reset animation frame to start
-      this.anims.punch.stop(true);
-
-      this.game.time.events.add(HeroConsts.PUNCH_COOLDOWN,
-        () => this.state.isAttacking = false);
-
-      // this.state.isAttacking = false;
-      this.state.damage = HeroConsts.PUNCH_DAMAGE;
-      this.state.checkHits = HeroConsts.PUNCH_HIT;
-      this.state.knockback = HeroConsts.KNOCKBACK_PUNCH;
-
-      // play sfx
-      this.game.audio.play(this.game.audio.sfx.hero.punch, true);
+    this.anims.jab1.onComplete.add(() => {
+      this.anims.jab1.stop(true);
+    });
+    this.anims.jab2.onComplete.add(() => {
+      this.anims.jab2.stop(true);
+    });
+    this.anims.uppercut.onComplete.add(() => {
+      this.anims.uppercut.stop(true);
     });
     this.anims.kick.onComplete.add(() => {
       // reset animation frame to start
@@ -154,6 +175,38 @@ class Hero extends Actor {
       // play sfx
       this.game.audio.play(this.game.audio.sfx.hero.kick, true);
     });
+  }
+
+  _executeComboStep(state) {
+    this.state.isAttacking = true;
+    this._sprite.body.velocity.x = 0;
+    this._sprite.body.velocity.y = 0;
+
+    switch (state) {
+      case STATES.JAB1:
+        this.anims.jab1.play();
+        this.state.damage = HeroConsts.JAB1_DAMAGE;
+        this.state.knockback = HeroConsts.KNOCKBACK_PUNCH;
+        this.state.checkHits = HeroConsts.PUNCH_HIT;
+        this._hitstopDuration = HeroConsts.JAB_HITSTOP;
+        break;
+      case STATES.JAB2:
+        this.anims.jab2.play();
+        this.state.damage = HeroConsts.JAB2_DAMAGE;
+        this.state.knockback = HeroConsts.KNOCKBACK_PUNCH;
+        this.state.checkHits = HeroConsts.PUNCH_HIT;
+        this._hitstopDuration = HeroConsts.JAB_HITSTOP;
+        break;
+      case STATES.UPPERCUT:
+        this.anims.uppercut.play();
+        this.state.damage = HeroConsts.UPPERCUT_DAMAGE;
+        this.state.knockback = HeroConsts.KNOCKBACK_UPPERCUT;
+        this.state.checkHits = HeroConsts.PUNCH_HIT;
+        this._hitstopDuration = HeroConsts.UPPERCUT_HITSTOP;
+        break;
+    }
+
+    this.game.audio.play(this.game.audio.sfx.hero.punch, true);
   }
 
   kill() {
@@ -251,6 +304,22 @@ class Hero extends Actor {
       return false;
     }
 
+    // Hitstop: freeze all action
+    if (this._hitstopTimer > 0) {
+      this._hitstopTimer -= this.game.time.elapsed;
+      if (this._hitstopTimer > 0) {
+        return false;
+      }
+      this._hitstopTimer = 0;
+    }
+
+    this.comboSystem.update(this.game.time.now);
+
+    const comboState = this.comboSystem.getState();
+    if (comboState === STATES.IDLE && this.state.isAttacking && !this.state.checkHits) {
+      this.state.isAttacking = false;
+    }
+
     const game = this.game;
 
     if (this.state.checkHits !== HeroConsts.NO_HIT && !this.state.isHit) {
@@ -276,6 +345,7 @@ class Hero extends Actor {
             game.physics.arcade.collide(hitbox, actor.torso, () => {
               actor.damage(this.state.damage);
               actor.knockBack(this._sprite.x, this.state.knockback);
+              this._hitstopTimer = this._hitstopDuration;
             });
           }
         }
@@ -284,8 +354,7 @@ class Hero extends Actor {
 
     if (!this.state.isAttacking) {
       if (this.controls.punch) {
-        this.state.isAttacking = true;
-        this.anims.punch.play();
+        this.comboSystem.input('punch', this.game.time.now);
       } else if (this.controls.kick) {
         this.state.isAttacking = true;
         this.anims.kick.play();
@@ -296,6 +365,8 @@ class Hero extends Actor {
         this._sprite.body.velocity.x = 0;
         this._sprite.body.velocity.y = 0;
       }
+    } else if (this.controls.punch) {
+      this.comboSystem.input('punch', this.game.time.now);
     }
 
     if (!this.state.isAttacking) {
