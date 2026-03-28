@@ -3,8 +3,46 @@ import Globals from '../globals';
 import Renderer from './renderer';
 import DialogBox from '../ui/containers/dialog-box';
 import { GamePlay, TileMapConsts } from './gameplay';
+import WaveManager from '../systems/WaveManager';
 
 const DIFFICULTY_LEVEL = 1;
+
+const WAVE_DEFINITIONS = [
+  {
+    triggerX: 384,
+    enemies: [
+      { type: TileMapConsts.ACTORS.P1, tx: 7, ty: 3 },
+      { type: TileMapConsts.ACTORS.P1, tx: 9, ty: 5 }
+    ]
+  },
+  {
+    triggerX: 672,
+    enemies: [
+      { type: TileMapConsts.ACTORS.P1, tx: 12, ty: 5 },
+      { type: TileMapConsts.ACTORS.P1, tx: 15, ty: 2 },
+      { type: TileMapConsts.ACTORS.K1, tx: 13, ty: 3 }
+    ]
+  },
+  {
+    triggerX: 1056,
+    enemies: [
+      { type: TileMapConsts.ACTORS.P1, tx: 20, ty: 2 },
+      { type: TileMapConsts.ACTORS.P1, tx: 22, ty: 4 },
+      { type: TileMapConsts.ACTORS.K1, tx: 21, ty: 3 },
+      { type: TileMapConsts.ACTORS.K1, tx: 23, ty: 5 }
+    ]
+  },
+  {
+    triggerX: 1344,
+    enemies: [
+      { type: TileMapConsts.ACTORS.P1, tx: 26, ty: 2 },
+      { type: TileMapConsts.ACTORS.P1, tx: 28, ty: 5 },
+      { type: TileMapConsts.ACTORS.K1, tx: 27, ty: 3 },
+      { type: TileMapConsts.ACTORS.K1, tx: 29, ty: 4 },
+      { type: TileMapConsts.ACTORS.K2, tx: 30, ty: 3 }
+    ]
+  }
+];
 
 class Act1 extends GamePlay {
 
@@ -15,103 +53,86 @@ class Act1 extends GamePlay {
     this.adjustLayers();
     this.attachHud();
 
-    // reset state
-    this.isGoHand = false;
-    this.hotpointsDone = 0;
-    this.hotpoints.hotpoint0.active = false;
-    this.hotpoints.hotpoint1.active = false;
-    this.hotpoints.hotpoint2.active = false;
-    this.hotpoints.hotpoint3.active = false;
-
-    // edge of the screen (35-tile-wide map)
     this.nextLevelOffset = 33 * TileMapConsts.TILE_SIZE + TileMapConsts.TILE_SIZE / 2;
 
-    // hit the juke box
+    this._waveEnemies = [];
+    this._waveDeadCount = 0;
+    this._allWavesCleared = false;
+
+    this.waveManager = new WaveManager(WAVE_DEFINITIONS);
+
+    this.waveManager.onWaveTrigger((wave) => {
+      this.lockCamera();
+      this._waveEnemies = [];
+      this._waveDeadCount = 0;
+
+      for (const def of wave.enemies) {
+        const actor = this._addEnemy(def.type, def.tx, def.ty);
+        this._waveEnemies.push(actor);
+      }
+    });
+
+    this.waveManager.onWaveCleared(() => {
+      this.unlockCamera();
+      this.adjustLayers();
+      if (this.waveManager.getRemainingWaves() === 0) {
+        this._allWavesCleared = true;
+      }
+      this.playerHud.showThisWay();
+    });
+
+    this.waveManager.onSoftlockClear(() => {
+      for (const enemy of this._waveEnemies) {
+        if (!enemy.dead && enemy.sprite.alive) {
+          enemy.kill();
+        }
+      }
+    });
+
     this.jukebox(this.audio.musics.maintheme);
   }
 
   _addEnemy(type, tx, ty, offsetX = 0, offsetY = 0) {
     const halfSize = TileMapConsts.TILE_SIZE * 0.5;
-    this.spawnEnemy(type, 
-      TileMapConsts.pos(tx) - halfSize + offsetX, 
-      TileMapConsts.pos(ty) + halfSize + offsetY, 
-      this.level, 
-      // engage from far away
+    return this.spawnEnemy(type,
+      TileMapConsts.pos(tx) - halfSize + offsetX,
+      TileMapConsts.pos(ty) + halfSize + offsetY,
+      this.level,
       {
         ai: { ENGAGE_RANGE: 1000 * 1000 }
       });
   }
 
   update() {
-   /**
-     * Hotpoint #0 — Easy intro: 2 × P1
-     */
-    if (!this.hotpoints.hotpoint0.active && 
-      this.player.sprite.x > this.hotpoints.hotpoint0.x) {
-      this.hotpoints.hotpoint0.active = true;
-      this.hotpointsDone += 1;
-      // spawn enemies
-      this._addEnemy(TileMapConsts.ACTORS.P1, 7, 3);
-      this._addEnemy(TileMapConsts.ACTORS.P1, 9, 5);
-    }
+    this.waveManager.checkTrigger(this.player.sprite.x);
+    this.waveManager.update(this.game.time.now);
 
-    /**
-     * Hotpoint #1 — Introduce variety: 2 × P1 + 1 × K1
-     */
-    if (!this.hotpoints.hotpoint1.active && 
-      this.player.sprite.x > this.hotpoints.hotpoint1.x) {
-      this.hotpoints.hotpoint1.active = true;
-      this.hotpointsDone += 1;
-      // spawn enemies
-      this._addEnemy(TileMapConsts.ACTORS.P1, 12, 5);
-      this._addEnemy(TileMapConsts.ACTORS.P1, 15, 2);
-      this._addEnemy(TileMapConsts.ACTORS.K1, 13, 3);
-    }
+    this._trackWaveDeaths();
 
-    /**
-     * Hotpoint #2 — Harder: 2 × P1 + 2 × K1
-     */
-    if (!this.hotpoints.hotpoint2.active && 
-      this.player.sprite.x > this.hotpoints.hotpoint2.x) {
-      this.hotpoints.hotpoint2.active = true;
-      this.hotpointsDone += 1;
-      // spawn enemies
-      this._addEnemy(TileMapConsts.ACTORS.P1, 20, 2);
-      this._addEnemy(TileMapConsts.ACTORS.P1, 22, 4);
-      this._addEnemy(TileMapConsts.ACTORS.K1, 21, 3);
-      this._addEnemy(TileMapConsts.ACTORS.K1, 23, 5);
-    }
-
-    /**
-     * Hotpoint #3 — Final wave: 2 × P1 + 2 × K1 + 1 × K2
-     */
-    if (!this.hotpoints.hotpoint3.active && 
-      this.player.sprite.x > this.hotpoints.hotpoint3.x) {
-      this.hotpoints.hotpoint3.active = true;
-      this.hotpointsDone += 1;
-      // spawn enemies
-      this._addEnemy(TileMapConsts.ACTORS.P1, 26, 2);
-      this._addEnemy(TileMapConsts.ACTORS.P1, 28, 5);
-      this._addEnemy(TileMapConsts.ACTORS.K1, 27, 3);
-      this._addEnemy(TileMapConsts.ACTORS.K1, 29, 4);
-      this._addEnemy(TileMapConsts.ACTORS.K2, 30, 3);
-    }
-
-    /**
-     * All enemies dead => go to victory
-     */
-    if (super.isEnemiesDead() && this.hotpointsDone === 4) {
-      if (!this.isGoHand) {
-        this.isGoHand = true;
-        this.playerHud.showThisWay();
-      }
+    if (this._allWavesCleared && super.isEnemiesDead()) {
       if (this.player.sprite.x > this.nextLevelOffset) {
         this.state.start('victory');
       }
     }
 
-    // do collisions checks, etc. after player & NPC movements
     super.update();
+  }
+
+  _trackWaveDeaths() {
+    if (!this.waveManager.isLocked()) return;
+
+    let deadNow = 0;
+    for (const enemy of this._waveEnemies) {
+      if (enemy.dead || !enemy.sprite.alive) {
+        deadNow++;
+      }
+    }
+
+    const newlyDead = deadNow - this._waveDeadCount;
+    for (let i = 0; i < newlyDead; i++) {
+      this.waveManager.enemyKilled();
+    }
+    this._waveDeadCount = deadNow;
   }
 
 }

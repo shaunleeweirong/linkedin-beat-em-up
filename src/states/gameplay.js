@@ -283,6 +283,19 @@ class GamePlay extends Renderer {
     this.actors.push(actor);
     this.enemies.push(actor);
     this.addSpriteToLayer(actor.sprite, true);
+    return actor;
+  }
+
+  lockCamera() {
+    const lockX = this.game.camera.x;
+    const mapHeight = this.game.world.height;
+    this.game.camera.bounds = new Phaser.Rectangle(lockX, 0, 320, mapHeight);
+  }
+
+  unlockCamera() {
+    this.game.camera.bounds = new Phaser.Rectangle(
+      0, 0, this.game.world.width, this.game.world.height
+    );
   }
 
   isEnemiesDead() {
