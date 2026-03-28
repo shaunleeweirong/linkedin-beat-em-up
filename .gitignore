@@ -64,3 +64,12 @@ typings/
 
 # Build dir
 dist
+
+# OS files
+.DS_Store
+
+# Playwright test results
+test-results/
+
+# Sisyphus orchestration metadata
+.sisyphus/
