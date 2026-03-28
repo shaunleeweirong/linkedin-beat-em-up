@@ -5,6 +5,7 @@ import Globals from '../globals';
 import Controls from '../controls';
 import Renderer from './renderer';
 import SpecialFx from '../specialfx';
+import PowerUpManager from '../systems/PowerUpManager';
 import {
   Hero, Gloria, Dido,
   FoeP1, FoeK1, FoeP2, FoeK2, Arkian
@@ -27,7 +28,9 @@ const TileMapConsts = {
     'food25': { frame: 'pickup_health_01', hp: 20, text: 'Health +20%' },
     'food50': { frame: 'pickup_health_04', hp: 50, text: 'Health +50%' },
     'food75': { frame: 'pickup_health_07', hp: 75, text: 'Health +75%' },
-    'food100': { frame: 'pickup_health_10', hp: 100, text: 'Health +100%' }
+    'food100': { frame: 'pickup_health_10', hp: 100, text: 'Health +100%' },
+    'brandAwareness': { frame: 'pickup_brandAwareness_01', hp: 0, text: 'Brand Awareness!', powerUp: true },
+    'engagement': { frame: 'pickup_engagement_01', hp: 0, text: 'Engagement!', powerUp: true }
   },
   pos: (x) => x * 48,
   ACTORS: {
@@ -56,6 +59,31 @@ class GamePlay extends Renderer {
     this.audio = new Audio(this.game);
     // short cut to our custom audio manager
     this.game.audio = this.audio;
+
+    // Power-up manager (uses default config from PowerUpManager)
+    this.powerUpManager = new PowerUpManager();
+
+    this.powerUpManager.onActivate((type) => {
+      if (this.player && this.player.sprite) {
+        this.player.sprite.tint = 0xFFFF00;
+        this.game.time.events.add(200, () => {
+          if (this.player && this.player.sprite) {
+            this.player.sprite.tint = 0xFFFFFF;
+          }
+        });
+      }
+    });
+
+    this.powerUpManager.onExpire((type) => {
+      if (this.player && this.specialFx) {
+        this.specialFx.textdraw.fadingUp(
+          this.player.sprite.x,
+          this.player.sprite.y - 20,
+          'Power-Up Expired',
+          2000
+        );
+      }
+    });
 
     // The 'behind' group is basically a layer in the level the contains sprites
     // behind the sidewalk objects layer. We need to put objects either in front
@@ -229,6 +257,7 @@ class GamePlay extends Renderer {
       // just an ugly special case here, nothing to see folks, move on ...
       if (sprite.name === TileMapConsts.ACTORS.HERO.name) {
         this.player = actor;
+        actor.powerUpManager = this.powerUpManager;
       } else if (sprite.name === TileMapConsts.ACTORS.GLORIA.name) {
         this.gloria = actor;
       } else if (sprite.name === TileMapConsts.ACTORS.DIDO.name) {
@@ -348,13 +377,20 @@ class GamePlay extends Renderer {
 
   updatePlayerCollisions(sprite) {
     this.physics.arcade.collide(sprite, this.collectables, (o1, o2) => {
-      const food = TileMapConsts.COLLECTABLES[o2.name];
-      this.specialFx.textdraw.fadingUp(o2.x, o2.y, food.text);
-      // 'eat' that food
-      o2.destroy();
-      this.player.heal(food.hp);
-      // play sfx
-      this.audio.play(this.audio.sfx.foodpickup);
+      const collectable = TileMapConsts.COLLECTABLES[o2.name];
+      if (!collectable) return;
+
+      if (collectable.powerUp) {
+        this.powerUpManager.collect(o2.name, this.game.time.now);
+        this.specialFx.textdraw.fadingUp(o2.x, o2.y, collectable.text, 2000);
+        o2.destroy();
+        this.audio.play(this.audio.sfx.foodpickup);
+      } else {
+        this.specialFx.textdraw.fadingUp(o2.x, o2.y, collectable.text);
+        o2.destroy();
+        this.player.heal(collectable.hp);
+        this.audio.play(this.audio.sfx.foodpickup);
+      }
     });
   }
 
@@ -399,6 +435,10 @@ class GamePlay extends Renderer {
       }
       this.player.update(this.enemies);
       this.updatePlayerCollisions(this.player.sprite);
+
+      if (this.powerUpManager) {
+        this.powerUpManager.update(this.game.time.now);
+      }
     }
 
     // update NPCs & AI

@@ -52,6 +52,9 @@ class Preloader extends Renderer {
     this.game.load.tilemap('act5',
       require('file-loader!../assets/levels/act5.json'), null,
       Phaser.Tilemap.TILED_JSON);
+    this.game.load.tilemap('linkedin-stage',
+      require('file-loader!../assets/levels/linkedin-stage.json'), null,
+      Phaser.Tilemap.TILED_JSON);
 
     // load sprites atlas
     this.load.atlas('atlas_sprites',

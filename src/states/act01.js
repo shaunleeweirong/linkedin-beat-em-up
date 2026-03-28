@@ -1,4 +1,4 @@
-// act01.js - level 1 implementation
+// act01.js - LinkedIn Campaigns stage implementation
 import Globals from '../globals';
 import Renderer from './renderer';
 import DialogBox from '../ui/containers/dialog-box';
@@ -11,7 +11,7 @@ class Act1 extends GamePlay {
   create() {
     super.create(DIFFICULTY_LEVEL);
 
-    this.createLevel('act1');
+    this.createLevel('linkedin-stage');
     this.adjustLayers();
     this.attachHud();
 
@@ -23,8 +23,8 @@ class Act1 extends GamePlay {
     this.hotpoints.hotpoint2.active = false;
     this.hotpoints.hotpoint3.active = false;
 
-    // edge of the screen
-    this.nextLevelOffset = 24 * TileMapConsts.TILE_SIZE + TileMapConsts.TILE_SIZE / 2;
+    // edge of the screen (35-tile-wide map)
+    this.nextLevelOffset = 33 * TileMapConsts.TILE_SIZE + TileMapConsts.TILE_SIZE / 2;
 
     // hit the juke box
     this.jukebox(this.audio.musics.maintheme);
@@ -44,20 +44,19 @@ class Act1 extends GamePlay {
 
   update() {
    /**
-     * Hotpoint #0
-     * Spawn behind player
+     * Hotpoint #0 — Easy intro: 2 × P1
      */
     if (!this.hotpoints.hotpoint0.active && 
       this.player.sprite.x > this.hotpoints.hotpoint0.x) {
       this.hotpoints.hotpoint0.active = true;
       this.hotpointsDone += 1;
       // spawn enemies
+      this._addEnemy(TileMapConsts.ACTORS.P1, 7, 3);
       this._addEnemy(TileMapConsts.ACTORS.P1, 9, 5);
     }
 
     /**
-     * Hotpoint #1
-     * Spawn behind player
+     * Hotpoint #1 — Introduce variety: 2 × P1 + 1 × K1
      */
     if (!this.hotpoints.hotpoint1.active && 
       this.player.sprite.x > this.hotpoints.hotpoint1.x) {
@@ -65,38 +64,41 @@ class Act1 extends GamePlay {
       this.hotpointsDone += 1;
       // spawn enemies
       this._addEnemy(TileMapConsts.ACTORS.P1, 12, 5);
-      this._addEnemy(TileMapConsts.ACTORS.P1, 10, 2);
+      this._addEnemy(TileMapConsts.ACTORS.P1, 15, 2);
+      this._addEnemy(TileMapConsts.ACTORS.K1, 13, 3);
     }
 
     /**
-     * Hotpoint #2
-     * Spawn behind player
+     * Hotpoint #2 — Harder: 2 × P1 + 2 × K1
      */
     if (!this.hotpoints.hotpoint2.active && 
       this.player.sprite.x > this.hotpoints.hotpoint2.x) {
       this.hotpoints.hotpoint2.active = true;
       this.hotpointsDone += 1;
       // spawn enemies
-      this._addEnemy(TileMapConsts.ACTORS.P1, 14, 2);
-      this._addEnemy(TileMapConsts.ACTORS.P1, 14, 4);
+      this._addEnemy(TileMapConsts.ACTORS.P1, 20, 2);
+      this._addEnemy(TileMapConsts.ACTORS.P1, 22, 4);
+      this._addEnemy(TileMapConsts.ACTORS.K1, 21, 3);
+      this._addEnemy(TileMapConsts.ACTORS.K1, 23, 5);
     }
 
     /**
-     * Hotpoint #3
-     * Spawn behind player
+     * Hotpoint #3 — Final wave: 2 × P1 + 2 × K1 + 1 × K2
      */
     if (!this.hotpoints.hotpoint3.active && 
       this.player.sprite.x > this.hotpoints.hotpoint3.x) {
       this.hotpoints.hotpoint3.active = true;
       this.hotpointsDone += 1;
       // spawn enemies
-      this._addEnemy(TileMapConsts.ACTORS.P1, 20, 2);
-      this._addEnemy(TileMapConsts.ACTORS.P1, 22, 5);
-      this._addEnemy(TileMapConsts.ACTORS.P1, 26, 3);
+      this._addEnemy(TileMapConsts.ACTORS.P1, 26, 2);
+      this._addEnemy(TileMapConsts.ACTORS.P1, 28, 5);
+      this._addEnemy(TileMapConsts.ACTORS.K1, 27, 3);
+      this._addEnemy(TileMapConsts.ACTORS.K1, 29, 4);
+      this._addEnemy(TileMapConsts.ACTORS.K2, 30, 3);
     }
 
     /**
-     * All enemies dead => go to Act #2
+     * All enemies dead => go to victory
      */
     if (super.isEnemiesDead() && this.hotpointsDone === 4) {
       if (!this.isGoHand) {
@@ -104,7 +106,7 @@ class Act1 extends GamePlay {
         this.playerHud.showThisWay();
       }
       if (this.player.sprite.x > this.nextLevelOffset) {
-        this.goLevel('act2');
+        this.state.start('victory');
       }
     }
 
