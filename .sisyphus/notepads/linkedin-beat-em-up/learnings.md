@@ -26,3 +26,20 @@
 - Jest 23.6.0 and babel-jest 23.6.0 work with the project's babel-core 6.26.0 stack; newer Jest would require Babel 7
 - Jest needed `testEnvironment: 'jsdom'` because `src/globals.js` reads `window.location` and `localStorage` during module import
 - Mapping both `phaser` and `phaser-ce` to a setup mock avoids Phaser runtime dependency issues for module imports in tests
+
+## 2026-03-28 Task 5 PowerUpManager
+- PowerUpManager is pure JS (no Phaser) with ES6 export default, works with babel-jest transform
+- getRemainingTime needs currentTime as parameter since module has no internal clock
+- gameTimeMock works well for time-based tests: reset() in beforeEach, advance(ms) to simulate passage
+- Stacking rules: same type refreshes timer (no multiplier stack), different types combine (2.0x for both)
+- 12 test cases cover activation, multiplier, stacking, expiry, callbacks, timer refresh, getRemainingTime
+
+## 2026-03-28 Task 4 ComboSystem
+- ComboSystem is a pure JS state machine: IDLE → JAB1 → JAB2 → UPPERCUT → RECOVERY → IDLE
+- Only 'punch' input advances the chain; kick/other inputs are ignored
+- Time is passed as parameter (no Phaser dependency) — `input(action, currentTime)` and `update(currentTime)`
+- Window expiry: if input() is called past window, combo restarts at jab1 (not idle); update() resets to idle
+- Uppercut → update() transitions to RECOVERY; after recoveryDuration ms, another update() resets to IDLE
+- Inputs during UPPERCUT or RECOVERY states are silently ignored
+- 21 tests covering: single/double/triple punch, timeout, non-punch input, reset, spam, recovery flow, callbacks, boundary cases, custom windows, STATES export
+- ES6 `export default class` + named `export { STATES }` works fine with babel-jest 23.6.0 + babel-core 6.26.0
