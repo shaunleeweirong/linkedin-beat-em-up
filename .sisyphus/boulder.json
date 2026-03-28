@@ -1,0 +1,35 @@
+{
+  "active_plan": "/Users/sleeweir/Desktop/apps/beat-em-up/.sisyphus/plans/linkedin-beat-em-up.md",
+  "started_at": "2026-03-28T12:10:02.869Z",
+  "session_ids": [
+    "ses_2cc0f7e0dffeHjZDLy2JLlSymn",
+    "ses_2cb9ecc57ffeTYpl5yQu7sWc6b",
+    "ses_2cb9b7632ffeWsfRdIMqeVjhrl",
+    "ses_2cb9a69e7ffebCNhChXRgYoLO0",
+    "ses_2cb84cb64ffez3l7Ip4MwV7mqJ",
+    "ses_2cb848343ffeEpsP2BiO2uklL3",
+    "ses_2cb848394ffeGUhg09B7xX9V6h",
+    "ses_2cb848373ffeRhE261vERdRhzp",
+    "ses_2cb8483b3ffeqS7sCIdKtaxSCa",
+    "ses_2cb7b42dfffe6GNeH4a1K6hc1K",
+    "ses_2cb79edf9ffeMY52g203yW5QZx",
+    "ses_2cb777a7bffexEXp3o7Naj80OH",
+    "ses_2cb70d68cffe1vhwzExv5z6Z9B",
+    "ses_2cb698881ffegqwfdXPK4XeMkE",
+    "ses_2cb64e4c6ffe8okAlLawfY5lTW",
+    "ses_2cb645adaffeLGo0C7I59cx9ew"
+  ],
+  "plan_name": "linkedin-beat-em-up",
+  "agent": "atlas",
+  "task_sessions": {
+    "todo:1": {
+      "task_key": "todo:1",
+      "task_label": "1",
+      "task_title": "Clone KickPunch Repo, Fix Build, Verify It Runs",
+      "session_id": "ses_2cb70d68cffe1vhwzExv5z6Z9B",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "updated_at": "2026-03-28T13:13:07.094Z"
+    }
+  }
+}
