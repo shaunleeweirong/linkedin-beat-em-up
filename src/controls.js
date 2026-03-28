@@ -2,16 +2,12 @@
 
 import Globals from './globals';
 
-const stickThreshold = 0.1;
-
 class Controls {
 
   constructor(game, justPressed = false) {
     this.game = game;
     // This might need a better way of being passed to the class!
     this.justPressed = justPressed;
-
-    this.pad1 = game.input.gamepad.pad1;
 
     // add all possible keyboard inputs
     this.keys = {
@@ -79,82 +75,32 @@ class Controls {
     return false;
   }
 
-  _padPressed(button) {
-    if (this.justPressed) {
-      return this.pad1.justPressed(button, 25);
-    }
-
-    return this.pad1.isDown(button);
-  }
-
-  _stickMoved(isAxisOverTreshold) {
-    if (this.justPressed) {
-      return false;
-    }
-
-    return isAxisOverTreshold;
-  }
-
   get up () {
-    return (
-      this._keyPressed(this.keys.ups) ||
-      this._padPressed(Phaser.Gamepad.XBOX360_DPAD_UP) ||
-      this._stickMoved(
-        this.pad1.axis(Phaser.Gamepad.XBOX360_STICK_LEFT_Y) < -stickThreshold
-      )
-    );
+    return this._keyPressed(this.keys.ups);
   }
 
   get down () {
-    return (
-      this._keyPressed(this.keys.downs) ||
-      this._padPressed(Phaser.Gamepad.XBOX360_DPAD_DOWN) ||
-      this._stickMoved(
-        this.pad1.axis(Phaser.Gamepad.XBOX360_STICK_LEFT_Y) > stickThreshold
-      )
-    );
+    return this._keyPressed(this.keys.downs);
   }
 
   get left () {
-    return (
-      this._keyPressed(this.keys.lefts) ||
-      this._padPressed(Phaser.Gamepad.XBOX360_DPAD_LEFT) ||
-      this._stickMoved(
-        this.pad1.axis(Phaser.Gamepad.XBOX360_STICK_LEFT_X) < -stickThreshold
-      )
-    );
+    return this._keyPressed(this.keys.lefts);
   }
 
   get right () {
-    return (
-      this._keyPressed(this.keys.rights) ||
-      this._padPressed(Phaser.Gamepad.XBOX360_DPAD_RIGHT) ||
-      this._stickMoved(
-        this.pad1.axis(Phaser.Gamepad.XBOX360_STICK_LEFT_X) > stickThreshold
-      )
-    );
+    return this._keyPressed(this.keys.rights);
   }
 
   get punch () {
-    return (
-      this._keyPressed(this.keys.punches) ||
-      this._padPressed(Phaser.Gamepad.XBOX360_X)
-    );
+    return this._keyPressed(this.keys.punches);
   }
 
   get kick () {
-    return (
-      this._keyPressed(this.keys.kicks) ||
-      this._padPressed(Phaser.Gamepad.XBOX360_A)
-    );
+    return this._keyPressed(this.keys.kicks);
   }
 
   get jump () {
     return false;
-    // return (
-    //   this._keyPressed(this.keys.jumps) ||
-    //   this._padPressed(Phaser.Gamepad.XBOX360_A)
-    // );
   }
 
   // DEBUG

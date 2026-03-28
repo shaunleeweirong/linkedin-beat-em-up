@@ -27,6 +27,11 @@
 - Jest needed `testEnvironment: 'jsdom'` because `src/globals.js` reads `window.location` and `localStorage` during module import
 - Mapping both `phaser` and `phaser-ce` to a setup mock avoids Phaser runtime dependency issues for module imports in tests
 
+## 2026-03-28 Task 7 keyboard-only controls cleanup
+- `src/controls.js` can stay API-compatible for hero/options code by keeping the same directional and attack getters while removing all pad state access.
+- Intro skip flow and bootstrap were the only runtime state files that still depended on Phaser gamepad setup after control cleanup.
+- Jest setup and the Phaser CE mock both carried removable gamepad scaffolding once `Controls` stopped reading `game.input.gamepad`.
+
 ## 2026-03-28 Task 5 PowerUpManager
 - PowerUpManager is pure JS (no Phaser) with ES6 export default, works with babel-jest transform
 - getRemainingTime needs currentTime as parameter since module has no internal clock

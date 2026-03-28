@@ -1,4 +1,4 @@
-const gameTimeMock = require('./gameTimeMock');
+import gameTimeMock from './gameTimeMock';
 
 const noop = () => {};
 
@@ -26,13 +26,6 @@ class Game {
           isDown: false,
           justPressed: () => false
         })
-      },
-      gamepad: {
-        pad1: {
-          justPressed: () => false,
-          isDown: () => false,
-          axis: () => 0
-        }
       }
     };
   }
@@ -116,18 +109,6 @@ const Keyboard = {
   ESC: 'ESC'
 };
 
-const Gamepad = {
-  XBOX360_DPAD_UP: 'XBOX360_DPAD_UP',
-  XBOX360_DPAD_DOWN: 'XBOX360_DPAD_DOWN',
-  XBOX360_DPAD_LEFT: 'XBOX360_DPAD_LEFT',
-  XBOX360_DPAD_RIGHT: 'XBOX360_DPAD_RIGHT',
-  XBOX360_STICK_LEFT_X: 'XBOX360_STICK_LEFT_X',
-  XBOX360_STICK_LEFT_Y: 'XBOX360_STICK_LEFT_Y',
-  XBOX360_X: 'XBOX360_X',
-  XBOX360_A: 'XBOX360_A',
-  XBOX360_START: 'XBOX360_START'
-};
-
 const ScaleManager = {
   USER_SCALE: 'USER_SCALE'
 };
@@ -149,7 +130,6 @@ const Phaser = {
   Animation,
   Easing,
   Keyboard,
-  Gamepad,
   ScaleManager,
   Canvas,
   Color
@@ -157,6 +137,4 @@ const Phaser = {
 
 global.Phaser = Phaser;
 
-module.exports = Phaser;
-module.exports.default = Phaser;
-module.exports.__esModule = true;
+export default Phaser;

@@ -1,6 +1,4 @@
 // intro.js - game intro implementation
-import Globals from '../globals';
-import Renderer from './renderer';
 import DialogBox from '../ui/containers/dialog-box';
 import { GamePlay, TileMapConsts } from './gameplay';
 
@@ -17,7 +15,6 @@ class Intro extends GamePlay {
 
     // skip dalogs
     this.skipKey = this.game.input.keyboard.addKey(Phaser.Keyboard.ESC);
-    this.pad1 = this.game.input.gamepad.pad1;
 
     // reset state
     this.isGoHand = false;
@@ -171,10 +168,7 @@ class Intro extends GamePlay {
   }
 
   update() {
-    if (
-      this.skipKey.justPressed() ||
-      this.pad1.justPressed(Phaser.Gamepad.XBOX360_START)
-    ) {
+    if (this.skipKey.justPressed()) {
       this.goLevel('act1');
     }
 

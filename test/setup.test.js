@@ -10,13 +10,6 @@ test('jest is configured and phaser is mocked', () => {
     input: {
       keyboard: {
         addKey: jest.fn(() => key)
-      },
-      gamepad: {
-        pad1: {
-          justPressed: () => false,
-          isDown: () => false,
-          axis: () => 0
-        }
       }
     }
   };

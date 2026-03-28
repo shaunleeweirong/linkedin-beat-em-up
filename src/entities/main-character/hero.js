@@ -1,5 +1,4 @@
 // hero.js - Brian Freezby
-import Globals from '../../globals';
 import Controls from '../../controls';
 import Actor from '../actor';
 
@@ -67,8 +66,6 @@ class Hero extends Actor {
     // camera always follows the main player
     game.camera.follow(this._sprite);
 
-    // game.input.addKeys API is not sufficient since
-    // character needs to be aslo controlled by gamepad and AI
     this.controls = new Controls(game);
     this._controlsEnabled = true;
 
@@ -282,7 +279,7 @@ class Hero extends Actor {
           const yDist = this.game.math.distanceSq(0, this._sprite.y,
             0, actor.sprite.y);
           if (yDist < 16) { // 4 pixels distance
-            game.physics.arcade.collide(hitbox, actor.torso, (o1, o2) => {
+            game.physics.arcade.collide(hitbox, actor.torso, () => {
               actor.damage(this.state.damage);
               actor.knockBack(this._sprite.x, this.state.knockback);
             });
