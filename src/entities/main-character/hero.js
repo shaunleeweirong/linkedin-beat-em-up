@@ -316,6 +316,7 @@ class Hero extends Actor {
       this._hitstopTimer = 0;
     }
 
+    this.comboSystem.setSpeedMultiplier(this.getAttackSpeedMultiplier());
     this.comboSystem.update(this.game.time.now);
 
     const comboState = this.comboSystem.getState();

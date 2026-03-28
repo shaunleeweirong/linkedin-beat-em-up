@@ -22,6 +22,7 @@ export default class ComboSystem {
   constructor(comboWindow = 400, recoveryDuration = DEFAULT_RECOVERY_DURATION) {
     this._comboWindow = comboWindow;
     this._recoveryDuration = recoveryDuration;
+    this._speedMultiplier = 1.0;
     this._state = STATES.IDLE;
     this._lastInputTime = 0;
     this._recoveryStartTime = 0;
@@ -98,7 +99,7 @@ export default class ComboSystem {
         break;
 
       case STATES.RECOVERY:
-        if (currentTime - this._recoveryStartTime >= this._recoveryDuration) {
+        if (currentTime - this._recoveryStartTime >= this._recoveryDuration / this._speedMultiplier) {
           this._resetToIdle(currentTime);
         }
         break;
@@ -134,8 +135,13 @@ export default class ComboSystem {
     this._onComboReset.push(callback);
   }
 
+  /** @param {number} multiplier - Speed multiplier (>1 = faster combos) */
+  setSpeedMultiplier(multiplier) {
+    this._speedMultiplier = multiplier;
+  }
+
   _withinWindow(currentTime) {
-    return (currentTime - this._lastInputTime) <= this._comboWindow;
+    return (currentTime - this._lastInputTime) <= this._comboWindow / this._speedMultiplier;
   }
 
   _resetToIdle(currentTime) {

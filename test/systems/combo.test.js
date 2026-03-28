@@ -238,4 +238,33 @@ describe('ComboSystem', () => {
       expect(STATES.RECOVERY).toBe('recovery');
     });
   });
+
+  describe('speed multiplier', () => {
+    it('defaults to 1.0 so base timing is unchanged', () => {
+      combo.input('punch', 0);
+      combo.input('punch', 350);
+      expect(combo.getState()).toBe('jab2');
+    });
+
+    it('shortens effective combo window at 2.0x (400/2=200ms)', () => {
+      combo.setSpeedMultiplier(2.0);
+      combo.input('punch', 0);
+      combo.input('punch', 350);
+      expect(combo.getState()).toBe('jab1');
+    });
+
+    it('shortens recovery duration at 1.5x (600/1.5=400ms)', () => {
+      combo.setSpeedMultiplier(1.5);
+      combo.input('punch', 0);
+      combo.input('punch', 100);
+      combo.input('punch', 200);
+      expect(combo.getState()).toBe('uppercut');
+
+      combo.update(216);
+      expect(combo.getState()).toBe('recovery');
+
+      combo.update(216 + 450);
+      expect(combo.getState()).toBe('idle');
+    });
+  });
 });
