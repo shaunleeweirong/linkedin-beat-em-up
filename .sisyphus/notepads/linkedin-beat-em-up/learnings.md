@@ -14,3 +14,8 @@
 - .nvmrc is set to Node 22 in the current environment
 - Production build emits dist/index.html successfully
 - Audio assets are real M4A files, not unresolved Git LFS pointers
+
+## 2026-03-28 Task 2 Jest setup
+- Jest 23.6.0 and babel-jest 23.6.0 work with the project's babel-core 6.26.0 stack; newer Jest would require Babel 7
+- Jest needed `testEnvironment: 'jsdom'` because `src/globals.js` reads `window.location` and `localStorage` during module import
+- Mapping both `phaser` and `phaser-ce` to a setup mock avoids Phaser runtime dependency issues for module imports in tests
