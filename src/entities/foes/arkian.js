@@ -36,9 +36,9 @@ class Arkian extends Npc {
       // AABB walking collision boxes
       collisions: {
         weight: 3,
-        torsobody: [16, 23, 8, 6],
-        attackbody: [20, 12, 20, 8],
-        walkbody: [22, 8, 15, 40]
+        torsobody: [25, 28, 12, 7],
+        attackbody: [32, 16, 31, 10],
+        walkbody: [35, 10, 24, 48]
       },
       // entity specific animations
       anims: Animations.arkian(sprite),

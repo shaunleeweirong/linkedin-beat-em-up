@@ -33,9 +33,9 @@ class FoeK1 extends Npc {
       // AABB walking collision boxes
       collisions: {
         weight: 1,
-        torsobody: [12, 22, 9, 9],
-        attackbody: [16, 12, 18, 20],
-        walkbody: [17, 8, 14, 40]
+        torsobody: [19, 26, 14, 11],
+        attackbody: [25, 16, 28, 24],
+        walkbody: [27, 10, 22, 48]
       },
 
       // entity specific animations

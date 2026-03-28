@@ -12,7 +12,7 @@ class Signals {
    * Displays a blinking hand at the given x,y location
    */
   hand(x, y, orientation = 'down') {
-    const hand = this.game.add.sprite(x, y, 'atlas_sprites', 'hand');
+    const hand = this.game.add.sprite(x, y, 'atlas_sprites', 'pickup_health_01');
     hand.alpha = 1;
     // hand.scale.x = -0.9;
     // hand.scale.y = -0.9;

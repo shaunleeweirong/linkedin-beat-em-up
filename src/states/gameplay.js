@@ -21,27 +21,24 @@ const TileMapConsts = {
   LAYER_FG: 'foreground',
   OBJECTS_COLLECT: 'collectables',
   OBJECTS_ACTORS: 'actors',
-  FG_Y: 123, // y position where foreground sidewalk objects start,
-  WALK_CONSTRAINT_Y: 96,
+  FG_Y: 138,
+  WALK_CONSTRAINT_Y: 108,
   COLLECTABLES: {
-    // HP added is in %
-    'food25': { frame: 'chicken_01', hp: 20, text: 'Chicken +20%' },
-    'food50': { frame: 'steak_01', hp: 50, text: 'Steak +50%' },
-    'food75': { frame: 'meatloaf_02', hp: 75, text: 'Ham +75%' },
-    'food100': { frame: 'chicken_02', hp: 100, text: 'Roast +100%' }
+    'food25': { frame: 'pickup_health_01', hp: 20, text: 'Health +20%' },
+    'food50': { frame: 'pickup_health_04', hp: 50, text: 'Health +50%' },
+    'food75': { frame: 'pickup_health_07', hp: 75, text: 'Health +75%' },
+    'food100': { frame: 'pickup_health_10', hp: 100, text: 'Health +100%' }
   },
-  // tile coordinates helpers
   pos: (x) => x * 48,
-  // mapping of tiled actors to objects
   ACTORS: {
-    HERO: { name: 'hero', classType: Hero, frame: 'hero_stand_01' },
-    GLORIA: { name: 'gloria', classType: Gloria, frame: 'gloria_stand_01' },
-    DIDO: { name: 'dido', classType: Dido, frame: 'dog_stand_01' },
-    P1: { name: 'p1', classType: FoeP1, frame: 'foe_stand_01' },
-    P2: { name: 'p2', classType: FoeP2, frame: 'elite1_stand_01' },
-    K1: { name: 'k1', classType: FoeK1, frame: 'foe2_stand_01' },
-    K2: { name: 'k2', classType: FoeK2, frame: 'elite2_stand_01' },
-    ARKIAN: { name: 'arkian', classType: Arkian, frame: 'arkian_stand_01' },
+    HERO: { name: 'hero', classType: Hero, frame: 'hero_idle_01' },
+    GLORIA: { name: 'gloria', classType: Gloria, frame: 'hero_idle_01' },
+    DIDO: { name: 'dido', classType: Dido, frame: 'hero_idle_01' },
+    P1: { name: 'p1', classType: FoeP1, frame: 'enemy_idle_01' },
+    P2: { name: 'p2', classType: FoeP2, frame: 'enemy_idle_01' },
+    K1: { name: 'k1', classType: FoeK1, frame: 'enemy_idle_01' },
+    K2: { name: 'k2', classType: FoeK2, frame: 'enemy_idle_01' },
+    ARKIAN: { name: 'arkian', classType: Arkian, frame: 'enemy_idle_01' },
   }
 };
 
@@ -266,7 +263,7 @@ class GamePlay extends Renderer {
 
   addDoor(tx, ty) {
     const door = this.game.add.sprite(TileMapConsts.pos(tx),
-      TileMapConsts.pos(ty), 'atlas_sprites', 'door');
+      TileMapConsts.pos(ty), 'atlas_sprites', 'pickup_health_01');
     this.addSpriteToLayer(door, true);
 
     // play sfx

@@ -22,35 +22,29 @@ const HeroConsts = {
 class Hero extends Actor {
 
   constructor(game, sprite) {
-    super(game, sprite, 'hero_stand_01');
+    super(game, sprite, 'hero_idle_01');
 
     this.resetHealth(HeroConsts.HEALTH);
 
-    // bind animation frames
     const anims = this._sprite.animations;
     this.anims = {
       stand: anims.add('stand', [
-        ...Phaser.Animation.generateFrameNames('hero_stand_', 1, 4, '', 2),
-        ...Phaser.Animation.generateFrameNames('hero_stand_', 3, 2, '', 2),
+        'hero_idle_01', 'hero_idle_02', 'hero_idle_03', 'hero_idle_02',
       ], 8, true),
       walk: anims.add('walk', [
-        ...Phaser.Animation.generateFrameNames('hero_walk_', 1, 3, '', 2),
-        'hero_walk_02'
+        'hero_walk_01', 'hero_walk_02', 'hero_walk_03', 'hero_walk_02',
       ], 8, true),
       punch: anims.add('punch', [
-        ...Phaser.Animation.generateFrameNames('hero_punch_', 1, 3, '', 2),
-        'hero_punch_02',
+        'hero_jab1_01',
       ], 12, false),
       kick: anims.add('kick', [
-        ...Phaser.Animation.generateFrameNames('hero_kick_', 1, 3, '', 2),
-        'hero_kick_02',
+        'hero_kick_01',
       ], 9, false),
       jump: anims.add('jump', [
-        ...Phaser.Animation.generateFrameNames('hero_jump_', 1, 3, '', 2),
-        'hero_jump_02',
+        'hero_idle_01',
       ], 10, false),
-      divekick: anims.add('divekick', ['hero_divekick_01'], 1, false),
-      hit: anims.add('hit', ['hero_hit_01'], 1, true)
+      divekick: anims.add('divekick', ['hero_idle_01'], 1, false),
+      hit: anims.add('hit', ['hero_hurt_01'], 1, true)
     };
     this._attachAnimEvents();
     this._sprite.animations.play('stand');
@@ -90,7 +84,7 @@ class Hero extends Actor {
 
     // walk body
     this.game.physics.arcade.enable(this._sprite);
-    this._sprite.body.setSize(17, 8, 16, 40);
+    this._sprite.body.setSize(22, 10, 26, 55);
     this._sprite.body.collideWorldBounds = true;
 
     // fight hit boxes
@@ -101,19 +95,19 @@ class Hero extends Actor {
     // punch
     const punch = hitboxes.create(0, 0, null);
     punch.anchor.set(0.5);
-    punch.body.setSize(16, 12, 24, 12); // reach=40
+    punch.body.setSize(22, 16, 36, 18);
     punch.name = 'punch';
 
     // kick
     const kick = hitboxes.create(0, 0, null);
     kick.anchor.set(0.5);
-    kick.body.setSize(14, 10, 24, 18); // reach=36
+    kick.body.setSize(20, 14, 36, 24);
     kick.name = 'kick';
 
     // torso
     const torso = hitboxes.create(0, 0, null);
     torso.anchor.set(0.5);
-    torso.body.setSize(15, 22, 8, 9);
+    torso.body.setSize(22, 32, 14, 14);
     torso.name = 'torso';
 
     for (const h of hitboxes.children) {
@@ -224,7 +218,7 @@ class Hero extends Actor {
   
   stand() {
     this._sprite.animations.stop();
-    this._sprite.frameName = 'hero_stand_01';
+    this._sprite.frameName = 'hero_idle_01';
   }
 
   relax() {

@@ -55,9 +55,9 @@ class Preloader extends Renderer {
 
     // load sprites atlas
     this.load.atlas('atlas_sprites',
-      require('../assets/sprites/sprites.png'),
-      require('file-loader!../assets/sprites/sprites.json'),
-      Phaser.Loader.TEXTURE_ATLAS_JSON_HASH);
+      require('../assets/sprites-new.png'),
+      require('file-loader!../assets/sprites-new.json'),
+      Phaser.Loader.TEXTURE_ATLAS_JSON_ARRAY);
 
   }
 

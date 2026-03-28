@@ -36,9 +36,9 @@ class FoeP2 extends Npc {
       // AABB walking collision boxes
       collisions: {
         weight: 2,
-        torsobody: [14, 22, 9, 9],
-        attackbody: [14, 10, 22, 11],
-        walkbody: [20, 8, 14, 39]
+        torsobody: [22, 26, 14, 11],
+        attackbody: [22, 14, 35, 13],
+        walkbody: [32, 10, 22, 47]
       },
 
       // entity specific animations

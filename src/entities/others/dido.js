@@ -15,10 +15,11 @@ class Dido extends Actor {
 
     const anims = this._sprite.animations;
     this.anims = {
-      stand: anims.add('stand', ['dog_stand_01', 'dog_sniff_01'], 0.75, true),
-      run: anims.add('run', Phaser.Animation.generateFrameNames(
-        'dog_run_', 1, 3, '', 2), 8, true),
-      pee: anims.add('pee', ['dog_takeleak_01', 'dog_takeleak_02'], 2, true)
+      stand: anims.add('stand', ['hero_idle_01', 'hero_idle_02'], 0.75, true),
+      run: anims.add('run', [
+        'hero_walk_01', 'hero_walk_02', 'hero_walk_03',
+      ], 8, true),
+      pee: anims.add('pee', ['hero_idle_01', 'hero_idle_02'], 2, true)
     }; 
 
     game.physics.arcade.enable(this._sprite);

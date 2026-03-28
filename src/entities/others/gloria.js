@@ -11,7 +11,7 @@ class Gloria extends Actor {
     this.faceLeft();
 
     const anims = this._sprite.animations;
-    anims.add('stand', ['gloria_stand_01', 'gloria_stand_02'], 0.5, true);
+    anims.add('stand', ['hero_idle_01', 'hero_idle_02'], 0.5, true);
 
     this.stand();
   }
@@ -27,7 +27,7 @@ class Gloria extends Actor {
   lifted() {
     this._stopTimer();
     this._sprite.animations.stop();
-    this._sprite.frameName = 'gloria_lifted_01';
+    this._sprite.frameName = 'hero_idle_01';
 
     this._sprite.angle = 40;
     //this._sprite.y += this._sprite.height * 0.35;
@@ -41,16 +41,16 @@ class Gloria extends Actor {
   angry() {
     this._stopTimer();
     this._sprite.animations.stop();
-    this._sprite.frameName = 'gloria_angry_01';
+    this._sprite.frameName = 'hero_idle_01';
   }
 
   standAngry() {
     this._stopTimer();
     this._sprite.animations.stop();
-    this._sprite.frameName = 'gloria_angry_01';
+    this._sprite.frameName = 'hero_idle_01';
 
     this.animsEvent = this.game.time.events.loop(2000, () => {
-      this._sprite.frameName = 'gloria_angry_0' + this.game.rnd.integerInRange(1, 4);
+      this._sprite.frameName = 'hero_idle_0' + this.game.rnd.integerInRange(1, 3);
       // play sfx
       if (this.game.rnd.integerInRange(0, 10) > 7) {
         this.game.audio.play(this.game.audio.sfx.npc.gloria.cheer);

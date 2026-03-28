@@ -18,9 +18,8 @@ import {
 } from './states';
 
 window.onload = function () {
-  // aspect ratio - (240/160)= 3:2
-  const game = new Phaser.Game(240, 160, Phaser.AUTO, ''); 
-  // const game = new Phaser.Game(360, 240, Phaser.AUTO, ''); // experiment
+  // aspect ratio - (320/180)= 16:9
+  const game = new Phaser.Game(320, 180, Phaser.AUTO, '');
 
   game.state.add('bootstrap', new Bootstrap(game));
   game.state.add('preload', Preloader);
