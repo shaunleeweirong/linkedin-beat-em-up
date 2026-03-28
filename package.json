@@ -20,6 +20,8 @@
     "dash": "NODE_OPTIONS=--openssl-legacy-provider NODE_ENV=development webpack-dashboard -- webpack-dev-server",
     "build": "NODE_OPTIONS=--openssl-legacy-provider NODE_ENV=production webpack",
     "test": "jest",
+    "test:e2e": "playwright test",
+    "test:all": "jest --no-coverage && playwright test",
     "lint": "eslint . --quiet --format 'node_modules/eslint-friendly-formatter'",
     "fix-lint": "eslint . --fix --format 'node_modules/eslint-friendly-formatter'",
     "clean": "rm -rf dist"
@@ -28,6 +30,7 @@
     "phaser-ce": "^2.9.2"
   },
   "devDependencies": {
+    "@playwright/test": "^1.58.2",
     "babel-core": "^6.26.0",
     "babel-eslint": "^8.0.2",
     "babel-jest": "23.6.0",
