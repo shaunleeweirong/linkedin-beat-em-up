@@ -15,6 +15,13 @@
 - Production build emits dist/index.html successfully
 - Audio assets are real M4A files, not unresolved Git LFS pointers
 
+## 2026-03-28 Task 3 asset audit
+- OpenGameArt `punchingqueen_gfx.zip` extracts cleanly into `src/assets/new/` and contains 61 exported runtime assets plus 20 source art files
+- The pack is sized for a 320x180 game; the main player sprite is 74x75 per frame and the enemy is 76x58, both larger than KickPunch's approximate 32 px visible character scale
+- Queen provides walk, hurt, death, jab, hook, uppercut, jump, throw, powered variants, and win poses, but no dedicated idle or kick animation
+- Fist-Bot provides walk, hurt, and jab only; explosion FX can stand in for enemy death for MVP
+- Background art is precomposed scrolling strips (`stage_bg`, `stage_bg2`, `stage_fg`) rather than modular tiles
+
 ## 2026-03-28 Task 2 Jest setup
 - Jest 23.6.0 and babel-jest 23.6.0 work with the project's babel-core 6.26.0 stack; newer Jest would require Babel 7
 - Jest needed `testEnvironment: 'jsdom'` because `src/globals.js` reads `window.location` and `localStorage` during module import
