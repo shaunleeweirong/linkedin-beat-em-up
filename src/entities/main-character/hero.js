@@ -114,7 +114,7 @@ class Hero extends Actor {
 
     // walk body
     this.game.physics.arcade.enable(this._sprite);
-    this._sprite.body.setSize(22, 10, 26, 55);
+    this._sprite.body.setSize(34, 16, 20, 52);
     this._sprite.body.collideWorldBounds = true;
 
     // fight hit boxes
@@ -125,19 +125,19 @@ class Hero extends Actor {
     // punch
     const punch = hitboxes.create(0, 0, null);
     punch.anchor.set(0.5);
-    punch.body.setSize(22, 16, 36, 18);
+    punch.body.setSize(34, 24, 50, 14);
     punch.name = 'punch';
 
     // kick
     const kick = hitboxes.create(0, 0, null);
     kick.anchor.set(0.5);
-    kick.body.setSize(20, 14, 36, 24);
+    kick.body.setSize(30, 22, 50, 20);
     kick.name = 'kick';
 
     // torso
     const torso = hitboxes.create(0, 0, null);
     torso.anchor.set(0.5);
-    torso.body.setSize(22, 32, 14, 14);
+    torso.body.setSize(34, 48, 20, 8);
     torso.name = 'torso';
 
     for (const h of hitboxes.children) {
@@ -283,18 +283,18 @@ class Hero extends Actor {
   }
 
   faceLeft() {
-    this._sprite.scale.x = 1;
-    // mirror hitboxes
-    for (const h of this.hitboxes.children) {
-      h.scale.x = -1;
-    }
-  }
-
-  faceRight() {
     this._sprite.scale.x = -1;
     // mirror hitboxes
     for (const h of this.hitboxes.children) {
       h.scale.x = 1;
+    }
+  }
+
+  faceRight() {
+    this._sprite.scale.x = 1;
+    // mirror hitboxes
+    for (const h of this.hitboxes.children) {
+      h.scale.x = -1;
     }
   }
 
@@ -345,7 +345,7 @@ class Hero extends Actor {
           // only register hits at enemies in close proximity
           const yDist = this.game.math.distanceSq(0, this._sprite.y,
             0, actor.sprite.y);
-          if (yDist < 16) { // 4 pixels distance
+          if (yDist < 400) {
             game.physics.arcade.collide(hitbox, actor.torso, () => {
               actor.damage(this.state.damage);
               actor.knockBack(this._sprite.x, this.state.knockback);

@@ -334,7 +334,7 @@ class Npc extends Actor {
       if (!player.dying && !player.isHit) {
         const yDist = this.game.math.distanceSq(0, this._sprite.y, 
           0, player.sprite.y);
-        if (yDist < 25) { // 5 pixels distance
+        if (yDist < 400) {
           this.game.physics.arcade.collide(this.hitboxes.children[0], 
             player.torso, (o1, o2) => {
               player.damage(this.ai.DAMAGE, this._sprite.x);
