@@ -74,6 +74,8 @@ class Hero extends Actor {
     this.controls = new Controls(game);
     this._controlsEnabled = true;
 
+    this.powerUpManager = null;
+
     // game ends when the player's killed
     this._sprite.events.onKilled.add(() => this.game.state.start('gameover'));
 
@@ -93,8 +95,9 @@ class Hero extends Actor {
 
     this.comboSystem = new ComboSystem(400, 300);
 
-    // Attack speed multiplier stub (Task 12 will override via PowerUpManager)
-    this.getAttackSpeedMultiplier = () => 1.0;
+    this.getAttackSpeedMultiplier = () => {
+      return this.powerUpManager ? this.powerUpManager.getAttackSpeedMultiplier() : 1.0;
+    };
 
     this.comboSystem.onComboStep((state) => {
       this._executeComboStep(state);
@@ -161,10 +164,10 @@ class Hero extends Actor {
       this.anims.uppercut.stop(true);
     });
     this.anims.kick.onComplete.add(() => {
-      // reset animation frame to start
       this.anims.kick.stop(true);
 
-      this.game.time.events.add(HeroConsts.KICK_COOLDOWN,
+      const kickCooldown = HeroConsts.KICK_COOLDOWN / this.getAttackSpeedMultiplier();
+      this.game.time.events.add(kickCooldown,
         () => this.state.isAttacking = false);
 
       //this.state.isAttacking = false;
